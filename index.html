@@ -3,497 +3,468 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EGvillian client</title>
-  <!-- Tailwind CSS for responsive layout utilities -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts fallback for pixel typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-  <!-- Authentic Minecraftia / Minecraft Pixel Font via CDNFonts -->
-  <link href="https://fonts.cdnfonts.com/css/minecraftia" rel="stylesheet">
-  <link href="https://fonts.cdnfonts.com/css/minecraft-4" rel="stylesheet">
-
+  <title>EGvillian Client</title>
   <style>
-    /* Custom Minecraft Typography & Authentic Block Aesthetics */
     :root {
-      --mc-green: #3c8527;
-      --mc-green-hover: #4aa331;
-      --mc-green-shadow: #1d4d13;
-      --mc-green-highlight: #6bc34a;
-      --mc-stone: #707070;
-      --mc-stone-dark: #494949;
-      --mc-stone-light: #a3a3a3;
-      --mc-tuff-base: #3b3d3a;
-      --mc-tuff-dark: #282a27;
-      --mc-tuff-light: #525550;
-      --mc-deepslate: #1b1c1e;
+      --mc-green: #55FF55;
+      --mc-dark-green: #00AA00;
+      --mc-yellow: #FFFF55;
+      --mc-gray: #AAAAAA;
+      --mc-dark-gray: #555555;
+      --mc-bg: #18181b;
     }
 
     * {
       box-sizing: border-box;
-      image-rendering: pixelated;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: 'Minecraftia', 'VT323', monospace;
-      background-color: #161719;
-      color: #e2e8f0;
-      /* Procedural Pixel Tuff / Deepslate Background Pattern */
+      background-color: var(--mc-bg);
       background-image: 
-        radial-gradient(rgba(82, 85, 80, 0.16) 2px, transparent 2px),
-        radial-gradient(rgba(30, 32, 30, 0.45) 3px, transparent 3px),
-        linear-gradient(180deg, rgba(16, 18, 17, 0.82) 0%, rgba(22, 24, 23, 0.94) 100%);
-      background-size: 32px 32px, 48px 48px, 100% 100%;
-      background-position: 0 0, 16px 16px, 0 0;
-      overflow-x: hidden;
+        radial-gradient(#26262a 15%, transparent 16%),
+        radial-gradient(#1f1f23 15%, transparent 16%);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      image-rendering: pixelated;
     }
 
-    /* Real Minecraft Logo Title Styling */
-    .mc-logo-title {
-      font-family: 'Minecraft', 'Minecraftia', 'Press Start 2P', monospace;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 48%, #9e9e9e 52%, #cfcfcf 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 0 #3f3f3f) drop-shadow(0 8px 0 #1b1b1b) drop-shadow(0 12px 18px rgba(0, 0, 0, 0.75));
-      line-height: 1.25;
+    .container {
+      max-width: 850px;
+      width: 100%;
     }
 
-    /* Classic Yellow Minecraft Splash Text */
-    .mc-splash {
-      font-family: 'Minecraftia', 'Press Start 2P', monospace;
-      color: #ffff55;
-      text-shadow: 2px 2px 0px #3f3f15;
-      animation: splashPulse 1.6s ease-in-out infinite;
-    }
-
-    @keyframes splashPulse {
-      0%, 100% { transform: rotate(-6deg) scale(1); }
-      50% { transform: rotate(-6deg) scale(1.08); }
-    }
-
-    /* Classic Minecraft GUI Panel (Inventory / Tuff Stone Frame) */
-    .mc-panel {
-      background-color: #2c2e2b;
-      background-image: 
-        linear-gradient(45deg, rgba(255,255,255,0.02) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(0,0,0,0.08) 25%, transparent 25%);
-      background-size: 16px 16px;
-      border: 4px solid #121312;
-      box-shadow:
-        inset 3px 3px 0px #595c57,
-        inset -3px -3px 0px #1c1e1b,
-        0 10px 25px rgba(0, 0, 0, 0.6);
-      border-radius: 4px;
-    }
-
-    /* Darker Recessed Slot Container */
-    .mc-slot-box {
-      background-color: #1c1d1b;
-      border: 3px solid #111211;
-      box-shadow:
-        inset 3px 3px 0px #0f100f,
-        inset -2px -2px 0px #3f423e;
-      border-radius: 4px;
-    }
-
-    /* Authentic Beveled Minecraft Stone / Tuff Button */
-    .mc-btn {
+    /* Header & Blocky Pixel Title */
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
       position: relative;
-      display: inline-flex;
+      padding-top: 1rem;
+    }
+
+    .title-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    h1.mc-title {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: 900;
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      letter-spacing: 3px;
+      color: #e4e4e7;
+      text-shadow: 
+        0 4px 0 #3f3f46,
+        0 8px 0 #18181b,
+        4px 4px 0 #000000;
+      margin-bottom: 0.5rem;
+    }
+
+    .splash-text {
+      color: var(--mc-yellow);
+      font-size: 0.95rem;
+      text-shadow: 2px 2px 0 #3f3f00;
+      position: absolute;
+      right: -15px;
+      bottom: -12px;
+      transform: rotate(-14deg);
+      animation: splashBounce 0.6s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes splashBounce {
+      from { transform: rotate(-14deg) scale(1); }
+      to { transform: rotate(-14deg) scale(1.08); }
+    }
+
+    .subtitle {
+      color: var(--mc-gray);
+      font-size: 0.9rem;
+      margin-top: 1.2rem;
+      text-shadow: 2px 2px 0 #000;
+    }
+
+    /* Classic GUI Panels */
+    .mc-panel {
+      background-color: #c6c6c6;
+      color: #1e1e1e;
+      border: 4px solid #000000;
+      box-shadow: 
+        inset 4px 4px 0 #ffffff,
+        inset -4px -4px 0 #555555,
+        0 10px 25px rgba(0, 0, 0, 0.7);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .mc-panel-dark {
+      background-color: rgba(20, 20, 22, 0.94);
+      color: #ffffff;
+      border: 4px solid #000000;
+      box-shadow: 
+        inset 3px 3px 0 #4a4a52,
+        inset -3px -3px 0 #121214,
+        0 10px 25px rgba(0, 0, 0, 0.7);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      border-bottom: 3px solid #555555;
+      padding-bottom: 0.5rem;
+    }
+
+    .block-icon {
+      width: 32px;
+      height: 32px;
+      background-color: #499e30;
+      border: 3px solid #000;
+      box-shadow: 
+        inset 3px 3px 0 #82e05c,
+        inset -3px -3px 0 #265618;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      color: #27272a;
+      text-shadow: 1px 1px 0 #ffffff;
+    }
+
+    .mc-panel-dark h2 {
+      color: var(--mc-green);
+      text-shadow: 2px 2px 0 #003300;
+    }
+
+    p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Feature Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .feature-slot {
+      background-color: #8b8b8b;
+      border: 3px solid #373737;
+      box-shadow: 
+        inset 3px 3px 0 #373737,
+        inset -3px -3px 0 #ffffff;
+      padding: 1rem;
+      color: #ffffff;
+      text-shadow: 2px 2px 0 #222222;
+    }
+
+    .feature-slot h3 {
+      font-size: 1rem;
+      color: var(--mc-yellow);
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-slot p {
+      font-size: 0.8rem;
+      margin-bottom: 0;
+      color: #f4f4f5;
+    }
+
+    /* Interactive Mini-Game Area */
+    .game-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    canvas#sandboxCanvas {
+      background-color: #78a7ff;
+      border: 4px solid #000000;
+      box-shadow: inset 0 0 15px rgba(0,0,0,0.3);
+      cursor: crosshair;
+      max-width: 100%;
+      display: block;
+    }
+
+    .hotbar {
+      display: flex;
+      gap: 8px;
+      background-color: #8b8b8b;
+      padding: 6px;
+      border: 3px solid #000000;
+      box-shadow: inset 2px 2px 0 #373737, inset -2px -2px 0 #ffffff;
+    }
+
+    .slot-btn {
+      width: 44px;
+      height: 44px;
+      border: 3px solid #373737;
+      cursor: pointer;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      font-family: 'Minecraftia', 'Press Start 2P', monospace;
+      font-size: 0.7rem;
+      color: #fff;
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    .slot-btn.active {
+      border: 3px solid #ffffff;
+      transform: scale(1.08);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: center;
+    }
+
+    .mc-btn {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      font-size: 0.9rem;
       color: #ffffff;
-      text-shadow: 2px 2px 0px #2b2b2b;
-      background-color: #6b6e69;
-      border: 3px solid #141514;
-      box-shadow:
-        inset 3px 3px 0px #9da19b,
-        inset -3px -4px 0px #414340;
-      transition: transform 0.08s ease, background-color 0.12s ease;
+      text-shadow: 2px 2px 0 #222222;
+      background-color: #6e6e6e;
+      border: 3px solid #000000;
+      box-shadow: 
+        inset 3px 3px 0 #a8a8a8,
+        inset -3px -3px 0 #484848;
+      padding: 0.6rem 1.4rem;
       cursor: pointer;
-      user-select: none;
-      border-radius: 3px;
     }
 
     .mc-btn:hover {
-      background-color: #3c8527;
-      text-shadow: 2px 2px 0px #183a0f;
-      box-shadow:
-        inset 3px 3px 0px #6bc34a,
-        inset -3px -4px 0px #215214;
+      background-color: #7c89b8;
+      color: var(--mc-yellow);
     }
 
     .mc-btn:active {
       transform: translateY(2px);
-      box-shadow:
-        inset 2px 2px 0px #215214,
-        inset -2px -2px 0px #6bc34a;
     }
 
-    /* Primary Emerald / Grass Play Button */
-    .mc-btn-green {
-      background-color: #3c8527;
-      text-shadow: 2px 2px 0px #193d0f;
-      box-shadow:
-        inset 3px 3px 0px #6bc34a,
-        inset -3px -5px 0px #1e4d12;
-    }
-
-    .mc-btn-green:hover {
-      background-color: #499e31;
-      box-shadow:
-        inset 3px 3px 0px #85de64,
-        inset -3px -5px 0px #255e17;
-    }
-
-    .mc-btn-green:active {
-      transform: translateY(2px);
-      box-shadow:
-        inset 2px 2px 0px #1e4d12;
-    }
-
-    /* Pixel Text Drop Shadow */
-    .mc-shadow {
-      text-shadow: 2px 2px 0px #141414;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 12px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #141514;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #4e514c;
-      border: 2px solid #141514;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3c8527;
+    footer {
+      text-align: center;
+      color: var(--mc-gray);
+      font-size: 0.75rem;
+      margin-top: auto;
+      padding-top: 1rem;
+      text-shadow: 2px 2px 0 #000000;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-[#3c8527] selection:text-white">
+<body>
 
-  <!-- Top Minecraft HUD Navigation Bar -->
-  <header class="w-full border-b-4 border-[#111211] bg-[#222421]/95 sticky top-0 z-40 shadow-lg">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
-      <!-- Mini Block Brand -->
-      <a href="#" class="flex items-center gap-3 group">
-        <!-- Custom Pixel Tuff Block SVG -->
-        <svg class="w-9 h-9 shrink-0 transition-transform group-hover:scale-105" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-          <rect width="16" height="16" fill="#232522"/>
-          <rect x="1" y="1" width="14" height="14" fill="#575a55"/>
-          <rect x="2" y="2" width="4" height="3" fill="#6f736d"/>
-          <rect x="8" y="3" width="5" height="2" fill="#434642"/>
-          <rect x="3" y="7" width="6" height="4" fill="#464944"/>
-          <rect x="10" y="8" width="4" height="5" fill="#686c66"/>
-          <rect x="2" y="12" width="5" height="2" fill="#3a3c38"/>
-          <rect x="1" y="1" width="14" height="1" fill="#7c8079"/>
-          <rect x="1" y="14" width="14" height="1" fill="#333532"/>
-        </svg>
-        <span class="text-sm sm:text-base text-white mc-shadow tracking-wider">EGvillian</span>
-      </a>
-
-      <!-- Nav Buttons -->
-      <nav class="flex items-center gap-2 sm:gap-3">
-        <a href="#tuff-client" class="mc-btn px-3 py-2 text-xs sm:text-sm">
-          1.12 Tuff
-        </a>
-        <a href="#features" class="mc-btn px-3 py-2 text-xs sm:text-sm">
-          Features
-        </a>
-        <a href="https://github.com/EGvillian/egvillian-client" target="_blank" rel="noopener noreferrer" class="mc-btn px-3 py-2 text-xs sm:text-sm">
-          <!-- Pixel GitHub Icon -->
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 16 16">
-            <path d="M5 1h6v1h2v1h1v2h1v5h-1v2h-1v1h-2v2H9v-3H7v3H5v-2H3v-1H2v-2H1V5h1V3h1V2h2V1zm1 3H5v2h1V4zm5 0h-1v2h1V4zM5 9v1h6V9H5z"/>
-          </svg>
-          <span>GitHub</span>
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-10 sm:py-16 space-y-12">
-
-    <!-- Hero Banner Section -->
-    <section class="mc-panel p-6 sm:p-12 text-center relative overflow-hidden">
-      <!-- Decorative Corner Rivets -->
-      <div class="w-3 h-3 bg-[#151615] absolute top-3 left-3"></div>
-      <div class="w-3 h-3 bg-[#151615] absolute top-3 right-3"></div>
-      <div class="w-3 h-3 bg-[#151615] absolute bottom-3 left-3"></div>
-      <div class="w-3 h-3 bg-[#151615] absolute bottom-3 right-3"></div>
-
-      <!-- Version Tag -->
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 mb-6 bg-[#1b1c1a] border-2 border-[#4d514b] rounded text-xs text-[#6bc34a] mc-shadow">
-        <span class="w-2.5 h-2.5 bg-[#6bc34a] inline-block animate-pulse"></span>
-        <span>EDITION: EAGLERCRAFT 1.12.2 // TUFF BUILD</span>
+  <div class="container">
+    <header>
+      <div class="title-wrapper">
+        <h1 class="mc-title">EGvillian Client</h1>
+        <span class="splash-text">100% Custom Build!</span>
       </div>
+      <p class="subtitle">Official Project Hub &bull; Built by EGvillian</p>
+    </header>
 
-      <!-- Main Minecraft Font Title -->
-      <div class="relative inline-block max-w-full my-2">
-        <h1 class="mc-logo-title text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold select-none px-2">
-          EGvillian client
-        </h1>
-        <!-- Classic Floating Yellow Splash Text -->
-        <p class="mc-splash text-xs sm:text-sm md:text-base mt-3 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-4 pointer-events-none">
-          1.12 Tuff Powered!
-        </p>
+    <!-- About EGvillian Client Section -->
+    <section class="mc-panel">
+      <div class="section-header">
+        <span class="block-icon"></span>
+        <h2>About EGvillian Client</h2>
       </div>
-
-      <p class="max-w-2xl mx-auto mt-10 text-xs sm:text-sm md:text-base text-gray-300 leading-relaxed mc-shadow">
-        A high-performance, browser-ready Minecraft client hub engineered by <span class="text-[#6bc34a]">EGvillian</span>. Play classic 1.12.2 directly in your web browser with custom EGvillian CLient optimizations, smoother FPS, and zero downloads required.
-      </p>
-
-      <!-- Action Buttons Row -->
-      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <button onclick="openLaunchModal()" class="mc-btn mc-btn-green w-full sm:w-auto px-7 py-4 text-sm sm:text-base">
-          <!-- Pixel Play Triangle -->
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 12 12">
-            <path d="M2 1h2v1h2v1h2v1h2v2H8v1H6v1H4v1H2V1z"/>
-          </svg>
-          <span>Launch 1.12 EGvillian CLient</span>
-        </button>
-
-        <a href="https://github.com/EGvillian/egvillian-client" target="_blank" rel="noopener noreferrer" class="mc-btn w-full sm:w-auto px-6 py-4 text-sm sm:text-base">
-          <span>View Source on GitHub</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- Dedicated About 1.12 EGvillian CLient Section -->
-    <section id="tuff-client" class="mc-panel p-6 sm:p-10">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b-4 border-[#191b19] pb-5 mb-6">
-        <div class="flex items-center gap-4">
-          <!-- Larger Tuff Block Emblem -->
-          <div class="p-2 bg-[#1a1b19] border-2 border-[#4d514b] rounded">
-            <svg class="w-12 h-12" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
-              <rect width="16" height="16" fill="#232522"/>
-              <rect x="1" y="1" width="14" height="14" fill="#5e625c"/>
-              <rect x="2" y="2" width="5" height="3" fill="#777c75"/>
-              <rect x="9" y="2" width="5" height="3" fill="#464944"/>
-              <rect x="2" y="6" width="4" height="4" fill="#434641"/>
-              <rect x="7" y="6" width="7" height="4" fill="#6b7069"/>
-              <rect x="3" y="11" width="6" height="3" fill="#727770"/>
-              <rect x="10" y="11" width="4" height="3" fill="#3f423d"/>
-            </svg>
-          </div>
-          <div>
-            <span class="text-xs text-[#ffff55] mc-shadow uppercase">Featured Client Core</span>
-            <h2 class="text-xl sm:text-3xl text-white mc-shadow mt-1">About 1.12 EGvillian CLient</h2>
-          </div>
-        </div>
-        <span class="px-3 py-1.5 bg-[#3c8527] border-2 border-[#16360d] text-xs text-white mc-shadow rounded">
-          MC 1.12.2 WebAssembly / JS
-        </span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Main Explanation Column -->
-        <div class="lg:col-span-2 space-y-4 text-xs sm:text-sm text-gray-200 leading-loose mc-shadow">
-          <p>
-            <strong class="text-[#6bc34a]">1.12 EGvillian CLient</strong> is a specialized web-based Minecraft 1.12.2 client built on top of Eaglercraft technology, tailored for speed, clean visuals, and rock-solid stability—just like Tuff blocks deep underground.
-          </p>
-          <p>
-            Integrated directly into the <strong class="text-white">EGvillian client</strong> project, 1.12 EGvillian CLient brings the iconic 1.12.2 combat and survival era straight to Chromebooks, laptops, and desktop browsers without requiring Java installations or heavy launchers.
-          </p>
-          <div class="mc-slot-box p-4 mt-4">
-            <h3 class="text-xs sm:text-sm text-[#ffff55] mb-3">Why 1.12 EGvillian CLient?</h3>
-            <ul class="space-y-2.5 text-xs text-gray-300">
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#6bc34a]">[+]</span>
-                <span><strong>Tuff FPS Optimization:</strong> Custom chunk rendering tweaks and reduced memory overhead for smooth frame rates on low-end devices.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#6bc34a]">[+]</span>
-                <span><strong>Built-in Client HUD & Tweaks:</strong> Toggleable FPS counter, keystrokes, coordinates, zoom key, and clean dark UI menus.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#6bc34a]">[+]</span>
-                <span><strong>1.12.2 Multiplayer & Singleplayer:</strong> Full local world saves in browser storage plus support for 1.12 Eaglercraft multiplayer servers.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#6bc34a]">[+]</span>
-                <span><strong>Custom Resource Pack Ready:</strong> Drag-and-drop support for 16x and 32x PvP and survival texture packs.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Technical Specs / Quick Stats Box -->
-        <div class="mc-slot-box p-5 flex flex-col justify-between space-y-5">
-          <div>
-            <h3 class="text-sm text-white mc-shadow border-b-2 border-[#333632] pb-2 mb-4">
-              Client Specifications
-            </h3>
-            <dl class="space-y-3 text-xs">
-              <div class="flex justify-between">
-                <dt class="text-gray-400">Client Name:</dt>
-                <dd class="text-white">1.12 EGvillian CLient</dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="text-gray-400">Host Project:</dt>
-                <dd class="text-[#6bc34a]">EGvillian client</dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="text-gray-400">Base Version:</dt>
-                <dd class="text-white">Minecraft 1.12.2</dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="text-gray-400">Platform:</dt>
-                <dd class="text-white">HTML5 / WebGL</dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="text-gray-400">FPS Boost:</dt>
-                <dd class="text-[#ffff55]">Enabled (Tuff Core)</dd>
-              </div>
-              <div class="flex justify-between">
-                <dt class="text-gray-400">License / Repo:</dt>
-                <dd class="text-white">EGvillian GitHub</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="pt-3 border-t-2 border-[#333632]">
-            <button onclick="copyRepoUrl()" id="copyBtn" class="mc-btn w-full py-3 px-3 text-xs">
-              Copy GitHub Repo URL
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Feature Cards Grid -->
-    <section id="features" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Card 1 -->
-      <div class="mc-panel p-6 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 bg-[#3c8527] border-2 border-[#16360d] flex items-center justify-center mb-4 text-white text-base mc-shadow rounded">
-            FPS
-          </div>
-          <h3 class="text-base text-white mc-shadow mb-2">Lightweight & Fast</h3>
-          <p class="text-xs text-gray-300 leading-relaxed mc-shadow">
-            Stripped of unnecessary bloat so 1.12 EGvillian CLient boots quickly and maintains high ticks-per-second even on school Chromebooks.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 2 -->
-      <div class="mc-panel p-6 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 bg-[#5e625c] border-2 border-[#1b1c1a] flex items-center justify-center mb-4 text-white text-base mc-shadow rounded">
-            HUD
-          </div>
-          <h3 class="text-base text-white mc-shadow mb-2">Custom Tuff HUD</h3>
-          <p class="text-xs text-gray-300 leading-relaxed mc-shadow">
-            Clean, customizable on-screen modules including coordinates, armor status, ping display, and toggle sprint for effortless gameplay.
-          </p>
-        </div>
-      </div>
-
-      <!-- Card 3 -->
-      <div class="mc-panel p-6 flex flex-col justify-between">
-        <div>
-          <div class="w-10 h-10 bg-[#8b6914] border-2 border-[#3d2e08] flex items-center justify-center mb-4 text-[#ffff55] text-base mc-shadow rounded">
-            WEB
-          </div>
-          <h3 class="text-base text-white mc-shadow mb-2">Zero Setup Needed</h3>
-          <p class="text-xs text-gray-300 leading-relaxed mc-shadow">
-            Hosted directly via HTML on GitHub Pages / custom CNAME—open the page, click launch, and jump straight into 1.12.2.
-          </p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t-4 border-[#111211] bg-[#1a1c19] py-6 px-4 mt-12">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400 mc-shadow">
       <p>
-        <span class="text-white">EGvillian client</span> &bull; Featuring <span class="text-[#6bc34a]">1.12 EGvillian CLient</span>
+        <strong>EGvillian Client</strong> is a lightweight, fast, and customizable web project engineered for smooth frame rates, zero bloat, and instant browser play.
       </p>
       <p>
-        Not affiliated with Mojang AB or Microsoft.
+        Built from the ground up with clean code and zero external trackers, EGvillian Client runs smoothly right out of the box on lightweight laptops and desktops alike.
       </p>
-    </div>
-  </footer>
 
-  <!-- Custom Minecraft Dialog Modal (Replaces alert) -->
-  <div id="launchModal" class="fixed inset-0 bg-black/80 hidden items-center justify-center p-4 z-50">
-    <div class="mc-panel max-w-md w-full p-6 text-center space-y-5">
-      <h3 class="text-lg sm:text-xl text-[#ffff55] mc-shadow">1.12 EGvillian CLient</h3>
-      <p class="text-xs sm:text-sm text-gray-200 leading-relaxed mc-shadow">
-        Ready to load <span class="text-[#6bc34a]">EGvillian client (1.12 Tuff Edition)</span>! Link your compiled EGvillian Client 1.12 Tuff HTML/JS bundle here or visit the GitHub repository for the latest release files.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
-        <a href="https://github.com/EGvillian/egvillian-client" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn-green px-4 py-3 text-xs">
-          Open GitHub Repo
-        </a>
-        <button onclick="closeLaunchModal()" class="mc-btn px-4 py-3 text-xs">
-          Back to Menu
-        </button>
+      <div class="features-grid">
+        <div class="feature-slot">
+          <h3>&#9889; High FPS Engine</h3>
+          <p>Optimized rendering loop designed for low latency and steady performance.</p>
+        </div>
+        <div class="feature-slot">
+          <h3>&#128736; Clean Interface</h3>
+          <p>Classic block-inspired GUI panels with crisp controls and instant response.</p>
+        </div>
+        <div class="feature-slot">
+          <h3>&#128274; Self-Contained</h3>
+          <p>Runs locally in a single HTML file with no external dependencies required.</p>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 mc-panel px-4 py-3 text-xs text-[#6bc34a] mc-shadow hidden z-50">
-    Copied GitHub link to clipboard!
+    <!-- Playable 2D Block Sandbox Mini-Game -->
+    <section class="mc-panel-dark">
+      <div class="section-header" style="border-bottom-color: #3f3f46;">
+        <h2>Play EGvillian Sandbox</h2>
+      </div>
+      <p style="color: #d4d4d8; font-size: 0.85rem;">
+        Left-click to place blocks &bull; Right-click (or select Erase) to break blocks!
+      </p>
+
+      <div class="game-wrapper">
+        <canvas id="sandboxCanvas" width="760" height="380"></canvas>
+
+        <div class="hotbar" id="hotbar">
+          <button class="slot-btn active" data-block="grass" style="background:#499e30;" title="Grass">Grass</button>
+          <button class="slot-btn" data-block="dirt" style="background:#79553a;" title="Dirt">Dirt</button>
+          <button class="slot-btn" data-block="stone" style="background:#7d7d7d;" title="Stone">Stone</button>
+          <button class="slot-btn" data-block="wood" style="background:#9c7f4e;" title="Wood">Wood</button>
+          <button class="slot-btn" data-block="diamond" style="background:#4ee2ec; color:#000; text-shadow:none;" title="Crystal">Ore</button>
+          <button class="slot-btn" data-block="air" style="background:#27272a;" title="Break Block">Break</button>
+        </div>
+
+        <div class="controls-bar">
+          <button class="mc-btn" id="resetWorldBtn">Reset Terrain</button>
+          <button class="mc-btn" id="clearWorldBtn">Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>EGvillian Client &bull; Created by EGvillian</p>
+    </footer>
   </div>
 
   <script>
-    // Modal Controls
-    function openLaunchModal() {
-      const modal = document.getElementById('launchModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
+    const canvas = document.getElementById('sandboxCanvas');
+    const ctx = canvas.getContext('2d');
+    const TILE = 20;
+    const COLS = canvas.width / TILE;
+    const ROWS = canvas.height / TILE;
 
-    function closeLaunchModal() {
-      const modal = document.getElementById('launchModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    let selectedBlock = 'grass';
+    let isMouseDown = false;
+    let mouseButton = 0;
 
-    // Close modal when clicking backdrop
-    document.getElementById('launchModal').addEventListener('click', function (e) {
-      if (e.target === this) {
-        closeLaunchModal();
+    const colors = {
+      grass: '#499e30',
+      dirt: '#79553a',
+      stone: '#7d7d7d',
+      wood: '#9c7f4e',
+      diamond: '#4ee2ec'
+    };
+
+    // Create 2D grid
+    let grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+
+    function generateTerrain() {
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (r === 13) grid[r][c] = 'grass';
+          else if (r > 13 && r < 16) grid[r][c] = 'dirt';
+          else if (r >= 16) grid[r][c] = 'stone';
+          else grid[r][c] = null;
+        }
       }
+      // Add a small starter tree
+      grid[12][8] = 'wood';
+      grid[11][8] = 'wood';
+      grid[10][8] = 'wood';
+      grid[9][7] = 'grass';
+      grid[9][8] = 'grass';
+      grid[9][9] = 'grass';
+      grid[8][8] = 'grass';
+      draw();
+    }
+
+    function draw() {
+      // Sky
+      ctx.fillStyle = '#78a7ff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw blocks
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const type = grid[r][c];
+          if (type && colors[type]) {
+            const x = c * TILE;
+            const y = r * TILE;
+            ctx.fillStyle = colors[type];
+            ctx.fillRect(x, y, TILE, TILE);
+
+            // Grass top highlight
+            if (type === 'grass') {
+              ctx.fillStyle = '#6cc349';
+              ctx.fillRect(x, y, TILE, 5);
+            }
+
+            // Pixel border
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.25)';
+            ctx.strokeRect(x, y, TILE, TILE);
+          }
+        }
+      }
+    }
+
+    function handleInteract(e) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const x = (e.clientX - rect.left) * scaleX;
+      const y = (e.clientY - rect.top) * scaleY;
+
+      const col = Math.floor(x / TILE);
+      const row = Math.floor(y / TILE);
+
+      if (row >= 0 && row < ROWS && col >= 0 && col < COLS) {
+        if (mouseButton === 2 || selectedBlock === 'air') {
+          grid[row][col] = null;
+        } else {
+          grid[row][col] = selectedBlock;
+        }
+        draw();
+      }
+    }
+
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('mousedown', e => {
+      isMouseDown = true;
+      mouseButton = e.button;
+      handleInteract(e);
+    });
+    canvas.addEventListener('mousemove', e => {
+      if (isMouseDown) handleInteract(e);
+    });
+    window.addEventListener('mouseup', () => {
+      isMouseDown = false;
     });
 
-    // Copy Repository URL using safe execCommand fallback for iFrames
-    function copyRepoUrl() {
-      const url = 'https://github.com/EGvillian/egvillian-client';
-      const tempInput = document.createElement('input');
-      tempInput.value = url;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        showToast('Copied: ' + url);
-      } catch (err) {
-        showToast('Repo: github.com/EGvillian/egvillian-client');
-      }
-      document.body.removeChild(tempInput);
-    }
+    // Hotbar selection
+    document.querySelectorAll('.slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedBlock = btn.dataset.block;
+      });
+    });
 
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 3000);
-    }
+    document.getElementById('resetWorldBtn').addEventListener('click', generateTerrain);
+    document.getElementById('clearWorldBtn').addEventListener('click', () => {
+      grid = Array.from({ length: ROWS }, () => Array(COLS).fill(null));
+      draw();
+    });
+
+    generateTerrain();
   </script>
 </body>
 </html>
